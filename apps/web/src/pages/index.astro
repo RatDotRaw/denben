@@ -1,0 +1,106 @@
+---
+import BaseHead from "@components/BaseHead.astro";
+import Footer from "@components/Footer.astro";
+import Header from "@components/Header.astro";
+import Hero from "@components/Hero.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import LinkButton from "@components/LinkButton.astro";
+import { Image } from "astro:assets";
+import pointMan from "@assets/point-temp.png";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+    <Hero big={true} />
+    <main>
+      <h2 class="md:text-center">Wat wij voor jou kunnen doen</h2>
+      <p>
+        Welcome to the official <a href="https://astro.build/">Astro</a> blog
+        starter template. This template serves as a lightweight,
+        minimally-styled starting point for anyone looking to build a personal
+        website, blog, or portfolio with Astro.
+      </p>
+      <p>
+        This template comes with a few integrations already configured in your{" "}
+        <code>astro.config.mjs</code> file. You can customize your setup with{" "}
+        <a href="https://astro.build/integrations">Astro Integrations</a> to add
+        tools like Tailwind, React, or Vue to your project.
+      </p>
+      <p>Here are a few ideas on how to get started with the template:</p>
+      <ul>
+        <li>
+          Edit this page in <code>src/pages/index.astro</code>
+        </li>
+        <li>
+          Edit the site header items in <code>src/components/Header.astro</code>
+        </li>
+        <li>
+          Add your name to the footer in{" "}
+          <code>src/components/Footer.astro</code>
+        </li>
+        <li>
+          Check out the included blog posts in <code>src/content/blog/</code>
+        </li>
+        <li>
+          Customize the blog post page layout in{" "}
+          <code>src/layouts/BlogPost.astro</code>
+        </li>
+      </ul>
+      <p>
+        Have fun! If you get stuck, remember to{" "}
+        <a href="https://docs.astro.build/">read the docs</a> or{" "}
+        <a href="https://astro.build/chat">join us on Discord</a> to ask
+        questions.
+      </p>
+      <p>
+        Looking for a blog template with a bit more personality? Check out{" "}
+        <a href="https://github.com/Charca/astro-blog-template">
+          astro-blog-template
+        </a>{" "}
+        by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
+      </p>
+
+      <div
+        id="contact"
+        class="relative isolate overflow-hidden flex flex-col md:flex-row w-full min-h-96 p-8 gap-8 rounded-xl bg-yellow-400"
+      >
+        <div
+          aria-hidden="true"
+          class="stripes absolute inset-0 -z-20 pointer-events-none"
+        ></div>
+        <Image
+          class="absolute -z-10 inset-y-0 md:left-10 bottom-0 max-w-full max-h-full w-auto"
+          src={pointMan}
+          alt=""
+        />
+        <div class="flex-2/3">
+          <p class="text-4xl md:text-5xl font-bold">
+            Heb je een job in gedachte?
+            <br />
+            Laat het ons weten
+          </p>
+          <p class="font-bold">Vertel ons wat je nodig hebt en wij doen de rest.</p>
+        </div>
+        <div class="flex-1/3 flex flex-col">
+          <!-- TODO: add icons to the buttons -->
+          <LinkButton
+            className="w-full"
+            href="mailto:TODO@gmail.com"
+            variant="black"
+          >
+            Mail: metdenben@gmail.com
+          </LinkButton>
+          <LinkButton className="w-full" href="tel:32">
+            Bel: 0472 00 00 00
+          </LinkButton>
+        </div>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

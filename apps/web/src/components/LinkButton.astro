@@ -1,0 +1,27 @@
+---
+interface Props {
+    href: string;
+    variant?: "primary" | "secondary" | "black";
+    className?: string;
+}
+
+const variants = {
+  primary: 'bg-blue-600 text-white! hover:bg-blue-700',
+  secondary: 'bg-white text-black! hover:bg-white/90',
+  black: 'bg-black text-white! hover:bg-black/90'
+};
+
+const { href, variant = "primary" , className} = Astro.props
+
+---
+<!-- TODO: add icon support -->
+<a href={href} class:list={["rounded-lg transition p-3 m-2", variants[variant], className]}>
+  <slot />
+</a>
+
+<style>
+  /* a {
+    color: whitesmoke;
+    text-align: center;
+  } */
+</style>
