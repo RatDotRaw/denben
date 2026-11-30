@@ -1,6 +1,6 @@
 services:
   mariadb:
-    image: mariadb:11.8
+    image: docker.io/mariadb:latest
     container_name: bigsite-mariadb
     restart: unless-stopped
     ports:
