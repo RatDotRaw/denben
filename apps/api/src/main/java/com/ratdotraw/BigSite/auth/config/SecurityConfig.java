@@ -1,4 +1,4 @@
-package com.ratdotraw.BigSite.config;
+package com.ratdotraw.BigSite.auth.config;
 
 import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
@@ -47,10 +47,10 @@ public class SecurityConfig {
     @Bean
     public UserDetailsService userDetailsService() {
         UserDetails userDetails = User.builder()
-                .username("administrator")
+                .username("admini")
                 .password(passwordEncoder().encode("changeme"))
                 .roles("ADMIN")
                 .build();
-        return  new InMemoryUserDetailsManager();
+        return  new InMemoryUserDetailsManager(userDetails);
     }
 }
