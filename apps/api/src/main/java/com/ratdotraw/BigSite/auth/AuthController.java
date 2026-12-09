@@ -1,14 +1,21 @@
 package com.ratdotraw.BigSite.auth;
 
+import com.ratdotraw.BigSite.auth.dto.request.AuthDtos;
 import jakarta.servlet.http.HttpSession;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
+
+    private final AuthenticationManager authenticationManager;
+
+    public AuthController(AuthenticationManager authenticationManager) {
+        this.authenticationManager = authenticationManager;
+    }
 
     @GetMapping("/")
     public String HelloWorld() {
@@ -18,8 +25,13 @@ public class AuthController {
 //    @PostMapping("/register")
 //    public
 
-//    @PostMapping("/login")
-//    public
+    @PostMapping("/login")
+    public void login(@RequestBody AuthDtos.LoginRequest loginRequest) {
+        Authentication authenticationRequest =
+                UsernamePasswordAuthenticationToken.unauthenticated(loginRequest.email(), loginRequest.password());
+        Authentication authenticationResponse =
+                this.authenticationManager.authenticate(authenticationRequest);
+    }
 
     @PostMapping("/logout")
     public void Logout(HttpSession session) {
