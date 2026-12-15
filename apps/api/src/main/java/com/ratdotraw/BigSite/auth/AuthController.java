@@ -27,10 +27,12 @@ public class AuthController {
 
     @PostMapping("/login")
     public void login(@RequestBody AuthDtos.LoginRequest loginRequest) {
-        Authentication authenticationRequest =
+        Authentication authRequest =
                 UsernamePasswordAuthenticationToken.unauthenticated(loginRequest.email(), loginRequest.password());
+        System.out.println("authentication attempt with "+ loginRequest.email() +":"+ loginRequest.password());
         Authentication authenticationResponse =
-                this.authenticationManager.authenticate(authenticationRequest);
+                this.authenticationManager.authenticate(authRequest);
+        System.out.println("user atuh " + authenticationResponse.getName());
     }
 
     @PostMapping("/logout")
